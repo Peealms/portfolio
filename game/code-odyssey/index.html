@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Odyssey</title>
+<style>
+html,body{margin:0;height:100%;background:#14162b;overflow:hidden;touch-action:none}
+canvas{display:block;outline:none}
+#s{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#14162b;color:#dfe9e4;font:600 15px/1.4 system-ui,sans-serif;text-align:center;padding:24px}
+progress{width:min(280px,70vw);height:8px;accent-color:#e8772e}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="s"><span id="t">Loading Code Odyssey…</span><progress id="p" max="1" value="0"></progress></div>
+<script>
+// The engine file is stored gzipped (10 MB instead of 39 MB) and unpacked here.
+const realFetch = window.fetch.bind(window);
+window.fetch = async (u, o) => {
+  const url = String(u.url || u);
+  if (url.endsWith('index.wasm')) {
+    const r = await realFetch('index.wasm.gz', o);
+    if (!r.ok) return r;
+    const b = await r.arrayBuffer(), h = new Uint8Array(b, 0, 2);
+    const body = h[0] === 0x1f && h[1] === 0x8b
+      ? new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')) : b;
+    return new Response(body, { headers: { 'Content-Type': 'application/wasm' } });
+  }
+  return realFetch(u, o);
+};
+</script>
+<script src="index.js"></script>
+<script>
+const box = document.getElementById('s'), txt = document.getElementById('t'), bar = document.getElementById('p');
+const fail = e => { box.style.display = 'grid'; bar.remove(); txt.textContent = 'The game could not start in this browser. Try Chrome or Edge on a computer. (' + (e && e.message || e) + ')'; };
+const engine = new Engine({
+  args: [], canvasResizePolicy: 2, executable: 'index', mainPack: 'data.bin', focusCanvas: true,
+  ensureCrossOriginIsolationHeaders: false, experimentalVK: false, gdextensionLibs: [],
+  fileSizes: { 'index.wasm': 39514754, 'data.bin': 5373868 }
+});
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) fail(missing.join(', '));
+else engine.startGame({ onProgress: (c, t) => { if (t) { bar.value = c / t; if (c >= t) txt.textContent = 'Starting…'; } } })
+  .then(() => { box.remove(); document.getElementById('canvas').focus(); }, fail);
+</script>
+</body>
+</html>
