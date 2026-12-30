@@ -121,7 +121,6 @@
         <div><dt>Released</dt><dd>December 2026, and still being updated</dd></div>
       </dl>
     </div>
-    <ol class="ladder" aria-label="Upgrade path"><li>Plastic bag</li><li>Basket</li><li>Bisikleta</li><li>Kariton</li><li>Tricycle</li><li>Sidecar</li></ol>
   </article>
 </section>
 
@@ -129,24 +128,32 @@
   <div class="top"><h2>Posters for a church in Belgium</h2><p>Faith Worship Center in Diepenbeek needed each event poster in English and Dutch. Switch the language, or select a poster to see it full size.</p></div>
   <div class="posters" id="posters"></div>
 
-  <div class="top second"><h2>Slides, jerseys and social posts</h2><div class="chips" id="designChips" role="group" aria-label="Filter designs"></div></div>
-  <div class="wall" id="wall"></div>
+  <div class="top second"><h2>Slides, jerseys and social posts</h2></div>
+  <div id="shelves"></div>
 </section>
 
 <section id="video" class="dark">
-  <div class="top"><h2>Video edits, sound on</h2><div class="chips" id="videoChips" role="group" aria-label="Filter videos"></div></div>
-  <div class="clips" id="clips" tabindex="0" aria-label="Video edits"></div>
-  <p class="bar"><span>Select a video to play it with sound.</span><button class="mini" id="clipPrev">Back</button><button class="mini" id="clipNext">Next</button></p>
-  <article class="vlog">
+  <div class="top"><h2>Video edits, sound on</h2><p>Select a video to play it with sound.</p></div>
+  <div class="part" id="podcast-ads">
+    <div class="head"><h3>Podcast ads</h3><p>Vertical ads cut from staged podcast episodes, with the sponsor’s message blended in.</p></div>
+    <div class="clips" data-row="podcast-ads" tabindex="0" aria-label="Podcast ads"></div>
+    <p class="bar" hidden><span></span><button class="mini" data-d="-1">Back</button><button class="mini" data-d="1">Next</button></p>
+    <h4 class="said">What clients said about these ads</h4>
+    <div class="chat">
+      <figure><img src="assets/img/feedback-1.webp" alt="Chat screenshot: Psalm Quintos, we liked the videos, with a heart reaction" loading="lazy" width="987" height="573"></figure>
+      <figure><img src="assets/img/feedback-2.webp" alt="Chat screenshot of a video with the message: OMG THIS EDIT IS FIRE" loading="lazy" width="999" height="1065"></figure>
+      <figure><img src="assets/img/feedback-3.webp" alt="Chat screenshot: They loved your edit" loading="lazy" width="636" height="87"></figure>
+    </div>
+  </div>
+  <div class="part" id="church-videos">
+    <div class="head"><h3>Church videos</h3><p>Preaching clips and reels for our church and youth ministry.</p></div>
+    <div class="clips" data-row="church-videos" tabindex="0" aria-label="Church videos"></div>
+    <p class="bar" hidden><span></span><button class="mini" data-d="-1">Back</button><button class="mini" data-d="1">Next</button></p>
+  </div>
+  <article class="vlog part">
     <button data-vlog aria-label="Play School vlog"><img src="assets/poster/vlog.webp" alt="Split-screen moment from the school vlog" loading="lazy" width="1100" height="618"><svg class="tri" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
     <div><h3>School vlog</h3><p>Seven minutes of long-form storytelling for a 2024 class project: split screens, color grading and pacing, all edited on a phone in CapCut.</p></div>
   </article>
-  <h3 class="said">What clients said about the podcast ads</h3>
-  <div class="chat">
-    <figure><img src="assets/img/feedback-1.webp" alt="Chat screenshot: Psalm Quintos, we liked the videos, with a heart reaction" loading="lazy" width="987" height="573"></figure>
-    <figure><img src="assets/img/feedback-2.webp" alt="Chat screenshot of a video with the message: OMG THIS EDIT IS FIRE" loading="lazy" width="999" height="1065"></figure>
-    <figure><img src="assets/img/feedback-3.webp" alt="Chat screenshot: They loved your edit" loading="lazy" width="636" height="87"></figure>
-  </div>
 </section>
 
 <section id="ai" class="straw">
@@ -178,6 +185,8 @@
     <div>
       <h3>Experience</h3>
       <ul class="jobs">
+        <li><b>Game developer</b><i>2026 to now</i><span>Code Odyssey, a Godot platformer that teaches Java, and Malunggay Pandesal, a street-food simulator on Roblox.</span></li>
+        <li><b>AI specialist</b><i>2026 to now</i><span>An explainer video made with Claude, AI images for subjects that are hard to find, and AI-assisted development on Malunggay Pandesal.</span></li>
         <li><b>Freelance graphic designer and video editor</b><i>2022 to now</i><span>Event posters for a church in Belgium, jersey and T-shirt mockups for school teams, and social media graphics.</span></li>
         <li><b>Podcast ad and audio editor</b><i>2025</i><span>Cut staged podcast episodes for an OnlineJobs.ph client: blended in the sponsor’s message, balanced levels, removed noise and tightened the pacing.</span></li>
         <li><b>Church media and production team</b><i>2021 to now</i><span>Weekly preaching slides for Sunday services and reels for the youth ministry.</span></li>
@@ -190,9 +199,9 @@
         <li><img src="assets/img/ps.webp" alt="" width="96" height="94"><b>Photoshop</b><span>Jerseys and mockups</span></li>
         <li><img src="assets/img/capcut.webp" alt="" width="96" height="96"><b>CapCut</b><span>Reels, podcast ads, vlogs</span></li>
         <li><img src="assets/img/pr.webp" alt="" width="96" height="94"><b>Premiere Pro</b><span>Video editing</span></li>
-        <li><em>G</em><b>Godot</b><span>Code Odyssey</span></li>
-        <li><em>R</em><b>Roblox Studio</b><span>Malunggay Pandesal</span></li>
-        <li><em>C</em><b>Claude</b><span>AI video, scripts and game code</span></li>
+        <li><img src="assets/img/godot.svg" alt="" width="96" height="96"><b>Godot</b><span>Code Odyssey</span></li>
+        <li><img src="assets/img/robloxstudio.svg" alt="" width="96" height="96"><b>Roblox Studio</b><span>Malunggay Pandesal</span></li>
+        <li><img src="assets/img/claude.svg" alt="" width="96" height="96"><b>Claude</b><span>AI video, scripts and game code</span></li>
       </ul>
     </div>
   </div>
@@ -205,7 +214,7 @@
   <h2>Have a project or a role in mind?</h2>
   <p class="lead">I take freelance work and I’m open to a full-time job. Tell me what you need and when you need it.</p>
   <p class="mail"><a href="mailto:peealms@gmail.com">peealms@gmail.com</a><button class="mini" id="copy">Copy email</button></p>
-  <p class="acts"><a class="btn line light" href="https://www.linkedin.com/in/psalm-quintos-059502377/" target="_blank" rel="noopener">LinkedIn</a><a class="btn line light" href="https://www.facebook.com/psalm.quintos.2024" target="_blank" rel="noopener">Facebook</a></p>
+  <p class="acts"><a class="btn" href="https://wa.me/639667396926" target="_blank" rel="noopener">WhatsApp +63 966 739 6926</a><a class="btn line light" href="https://v2.onlinejobs.ph/jobseekers/info/4274947" target="_blank" rel="noopener">OnlineJobs.ph</a><a class="btn line light" href="https://www.linkedin.com/in/psalm-quintos-059502377/" target="_blank" rel="noopener">LinkedIn</a><a class="btn line light" href="https://www.facebook.com/psalm.quintos.2024" target="_blank" rel="noopener">Facebook</a></p>
   <p class="place">General Santos City, Philippines</p>
   <footer>
     <blockquote>And whatever you do or say, do it as a representative of the Lord Jesus, giving thanks through him to God the Father. <cite>Colossians 3:17</cite></blockquote>

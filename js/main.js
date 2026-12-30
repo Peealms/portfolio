@@ -8,34 +8,35 @@ const posters = [
   { title: 'Glory Night', en: 'poster-glory-en', nl: 'poster-glory-nl' },
   { title: 'The Revealing of the Sons of God', en: 'poster-sons-en', nl: 'poster-sons-nl' },
 ];
-const designs = [
-  ['slide', 'slide-favor-1', 'How to Earn Favor in the Kingdom of God, title slide'],
-  ['slide', 'slide-crown-1', 'Husband Crown, title slide'],
-  ['slide', 'slide-rebuke-1', 'Heeding Godly Rebuke, title slide'],
-  ['slide', 'slide-favor-2', 'Learn How to Commune, point slide'],
-  ['slide', 'slide-crown-2', 'Study of 1 Samuel 25, point slide'],
-  ['slide', 'slide-rebuke-2', 'Revenge Will Always Cling to You, point slide'],
-  ['slide', 'slide-favor-3', 'Mark 10, scripture slide'],
-  ['slide', 'slide-crown-3', 'Proverbs 12:4, scripture slide'],
-  ['slide', 'slide-rebuke-3', 'Proverbs 27:5-6, scripture slide'],
-  ['jersey', 'jersey-school', 'GSCNSSAT school shirt design'],
-  ['jersey', 'jersey-peaks', 'Mountain basketball jersey set'],
-  ['jersey', 'jersey-green', 'Green pinstripe basketball jersey set'],
-  ['social', 'post-riverfire-aug', 'RiverFire Youth service post, August'],
-  ['social', 'post-riverfire-jul', 'RiverFire Youth service post, July'],
-  ['social', 'frame-alab', 'ALAB Identity Camp 2025 profile frame'],
+// Each shelf is one small section. A set with a name is shown as a group: first picture big, the rest beside it.
+const shelves = [
+  { id: 'slides', kind: 'slide', title: 'Preaching slides', text: 'Wide slides for the LED wall at Sunday services. Each message keeps one look, from the title to the scripture.', sets: [
+    { name: 'How to Earn Favor in the Kingdom of God', items: [['slide-favor-1', 'title slide'], ['slide-favor-2', 'point slide'], ['slide-favor-3', 'scripture slide']] },
+    { name: 'Husband Crown', items: [['slide-crown-1', 'title slide'], ['slide-crown-2', 'point slide'], ['slide-crown-3', 'scripture slide']] },
+    { name: 'Heeding Godly Rebuke', items: [['slide-rebuke-1', 'title slide'], ['slide-rebuke-2', 'point slide'], ['slide-rebuke-3', 'scripture slide']] },
+  ] },
+  { id: 'jerseys', kind: 'jersey', title: 'Jerseys', text: 'Shirt and basketball sets, shown front and back.', items: [
+    ['jersey-school', 'GSCNSSAT school shirt'],
+    ['jersey-peaks', 'Mountain basketball set'],
+    ['jersey-green', 'Green pinstripe basketball set'],
+  ] },
+  { id: 'social', kind: 'social', title: 'Social posts', text: 'Event posts for RiverFire Youth and a profile frame for a camp.', items: [
+    ['post-riverfire-aug', 'RiverFire Youth, August'],
+    ['post-riverfire-jul', 'RiverFire Youth, July'],
+    ['frame-alab', 'ALAB Identity Camp 2025 frame'],
+  ] },
 ];
 const videos = [
-  ['ad', 'ad-1', 'Podcast ad agency, first cut', 'Podcast ad', '0:54'],
-  ['ad', 'ad-3', 'Daily supplement', 'Podcast ad', '0:51'],
-  ['ad', 'ad-5', 'Epic Fits tees', 'Podcast ad', '0:53'],
-  ['ad', 'ad-4', 'Bookkeeping service', 'Podcast ad', '1:42'],
-  ['ad', 'ad-2', 'Podcast ad agency, second cut', 'Podcast ad', '1:19'],
-  ['church', 'preach-1', 'Preaching clip', 'Church', '2:34'],
-  ['church', 'reel-1', 'Youth camp budget breakdown', 'Church reel', '1:41'],
-  ['church', 'preach-3', 'Preaching clip, yellow captions', 'Church', '0:47'],
-  ['church', 'reel-2', 'Youth service invitation', 'Church reel', '0:29'],
-  ['church', 'preach-2', 'Preaching clip, film look', 'Church', '0:43'],
+  ['podcast-ads', 'ad-1', 'Podcast ad agency, first cut', '0:54'],
+  ['podcast-ads', 'ad-3', 'Daily supplement', '0:51'],
+  ['podcast-ads', 'ad-5', 'Epic Fits tees', '0:53'],
+  ['podcast-ads', 'ad-4', 'Bookkeeping service', '1:42'],
+  ['podcast-ads', 'ad-2', 'Podcast ad agency, second cut', '1:19'],
+  ['church-videos', 'preach-1', 'Preaching clip', '2:34'],
+  ['church-videos', 'reel-1', 'Youth camp budget breakdown', '1:41'],
+  ['church-videos', 'preach-3', 'Preaching clip, yellow captions', '0:47'],
+  ['church-videos', 'reel-2', 'Youth service invitation', '0:29'],
+  ['church-videos', 'preach-2', 'Preaching clip, film look', '0:43'],
 ];
 const shots = {
   odyssey: [
@@ -97,32 +98,33 @@ document.querySelectorAll('.poster').forEach(a => {
     { src: img(p.en), text: p.title + ', English' }, { src: img(p.nl), text: p.title + ', Dutch' }], l === 'en' ? 0 : 1);
 });
 
-/* ---------- filter chips ---------- */
-const chips = (el, opts, draw) => {
-  el.innerHTML = opts.map(([k, t], i) => `<button data-k="${k}" aria-pressed="${!i}">${t}</button>`).join('');
-  el.onclick = e => {
-    const b = e.target.closest('button'); if (!b) return;
-    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    draw(b.dataset.k);
-  };
-  draw(opts[0][0]);
-};
-chips($('#designChips'), [['all', 'All'], ['slide', 'Preaching slides'], ['jersey', 'Jerseys'], ['social', 'Social posts']], k => {
-  const l = designs.filter(d => k === 'all' || d[0] === k);
-  $('#wall').innerHTML = l.map((d, i) => `<button class="${d[0]}" data-i="${i}" aria-label="Open ${d[2]}"><img src="${img(d[1])}" alt="${d[2]}" loading="lazy"></button>`).join('');
-  $('#wall').onclick = e => { const b = e.target.closest('button'); if (b) open(l.map(d => ({ src: img(d[1]), text: d[2] })), +b.dataset.i); };
+/* ---------- slides, jerseys and social posts, one shelf each ---------- */
+$('#shelves').innerHTML = shelves.map(s => {
+  let n = 0;
+  const pic = (f, t) => `<button class="${s.kind}" data-i="${n++}" aria-label="Open ${t}"><img src="${img(f)}" alt="${t}" loading="lazy"></button>`;
+  const body = s.sets
+    ? s.sets.map(g => `<figure class="set">${g.items.map(x => pic(x[0], `${g.name}, ${x[1]}`)).join('')}<figcaption>${g.name}</figcaption></figure>`).join('')
+    : `<div class="trio">${s.items.map(x => `<figure>${pic(x[0], x[1])}<figcaption>${x[1]}</figcaption></figure>`).join('')}</div>`;
+  return `<div class="shelf" id="${s.id}"><div class="head"><h3>${s.title}</h3><p>${s.text}</p></div><div>${body}</div></div>`;
+}).join('');
+shelves.forEach(s => {
+  const l = s.sets ? s.sets.flatMap(g => g.items.map(x => ({ src: img(x[0]), text: `${g.name}, ${x[1]}` }))) : s.items.map(x => ({ src: img(x[0]), text: x[1] }));
+  $('#' + s.id).onclick = e => { const b = e.target.closest('button'); if (b) open(l, +b.dataset.i); };
 });
 
-/* ---------- video row: hover previews, click plays with sound ---------- */
-const clips = $('#clips');
-chips($('#videoChips'), [['all', 'All'], ['ad', 'Podcast ads'], ['church', 'Church']], k => {
-  const l = videos.filter(v => k === 'all' || v[0] === k);
-  clips.innerHTML = l.map((v, i) => `<button data-i="${i}" aria-label="Play ${v[2]}, ${v[4]}"><div class="v"><img src="assets/poster/${v[1]}.webp" alt="" loading="lazy"><time>${v[4]}</time></div><b>${v[2]}</b><small>${v[3]}</small></button>`).join('');
-  clips.scrollLeft = 0;
+/* ---------- video rows: hover previews, click plays with sound ---------- */
+const slideBy = (el, d, w) => el.scrollBy({ left: d * w, behavior: still ? 'auto' : 'smooth' });
+const keys = (el, w) => el.addEventListener('keydown', e => {
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (d) { e.preventDefault(); slideBy(el, d, w()); }
+});
+document.querySelectorAll('.clips').forEach(clips => {
+  const l = videos.filter(v => v[0] === clips.dataset.row);
+  clips.innerHTML = l.map((v, i) => `<button data-i="${i}" aria-label="Play ${v[2]}, ${v[3]}"><div class="v"><img src="assets/poster/${v[1]}.webp" alt="" loading="lazy"><time>${v[3]}</time></div><b>${v[2]}</b></button>`).join('');
   clips.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     clips.querySelectorAll('video').forEach(x => x.remove());
-    open(l.map(v => ({ video: `assets/video/${v[1]}.mp4`, poster: `assets/poster/${v[1]}.webp`, tall: true, text: `${v[2]}. ${v[3]}` })), +b.dataset.i);
+    open(l.map(v => ({ video: `assets/video/${v[1]}.mp4`, poster: `assets/poster/${v[1]}.webp`, tall: true, text: v[2] })), +b.dataset.i);
   };
   if (matchMedia('(hover:hover)').matches && !still) clips.querySelectorAll('button').forEach(b => {
     let t;
@@ -133,16 +135,12 @@ chips($('#videoChips'), [['all', 'All'], ['ad', 'Podcast ads'], ['church', 'Chur
     }, 250); };
     b.onmouseleave = () => { clearTimeout(t); b.querySelector('video')?.remove(); };
   });
+  // Back and Next only show when the row is wider than the screen.
+  const bar = clips.nextElementSibling, w = () => clips.firstElementChild.offsetWidth * 2 + 32;
+  bar.onclick = e => { const b = e.target.closest('button'); if (b) slideBy(clips, +b.dataset.d, w()); };
+  new ResizeObserver(() => { bar.hidden = clips.scrollWidth <= clips.clientWidth + 2; }).observe(clips);
+  keys(clips, w);
 });
-const slideBy = (el, d, w) => el.scrollBy({ left: d * w, behavior: still ? 'auto' : 'smooth' });
-const keys = (el, w) => el.addEventListener('keydown', e => {
-  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-  if (d) { e.preventDefault(); slideBy(el, d, w()); }
-});
-const clipW = () => clips.firstElementChild.offsetWidth * 2 + 32;
-$('#clipPrev').onclick = () => slideBy(clips, -1, clipW());
-$('#clipNext').onclick = () => slideBy(clips, 1, clipW());
-keys(clips, clipW);
 $('[data-vlog]').onclick = () => open([{ video: 'assets/video/vlog.mp4', poster: 'assets/poster/vlog.webp', text: 'School vlog, 2024' }], 0);
 $('[data-parity]').onclick = () => open([{ video: 'assets/video/parity.mp4', poster: 'assets/poster/parity.webp', tall: true, text: 'VRC and parity bits, made with Claude' }], 0);
 $('[data-shots]').onclick = () => open(shots.odyssey.map(s => ({ src: img(s[0]), text: s[1] })), 0);
