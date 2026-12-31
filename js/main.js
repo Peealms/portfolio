@@ -143,6 +143,7 @@ document.querySelectorAll('.clips').forEach(clips => {
 });
 $('[data-vlog]').onclick = () => open([{ video: 'assets/video/vlog.mp4', poster: 'assets/poster/vlog.webp', text: 'School vlog, 2024' }], 0);
 $('[data-parity]').onclick = () => open([{ video: 'assets/video/parity.mp4', poster: 'assets/poster/parity.webp', tall: true, text: 'VRC and parity bits, made with Claude' }], 0);
+document.querySelectorAll('[data-gamead]').forEach(b => { b.onclick = () => open([{ video: 'assets/video/pandesal-ad.mp4', poster: 'assets/poster/pandesal-ad.webp', tall: true, text: 'Malunggay Pandesal ad, made with Claude' }], 0); });
 $('[data-shots]').onclick = () => open(shots.odyssey.map(s => ({ src: img(s[0]), text: s[1] })), 0);
 
 /* ---------- Malunggay Pandesal pictures ---------- */
